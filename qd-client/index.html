@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>QD Client</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src https: data:">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#14161a;color:#e6e8eb}
+nav{display:flex;gap:4px;padding:10px 14px;background:#1b1e24;border-bottom:1px solid #2a2e36}
+nav b{margin-right:16px;color:#6ee7a0}nav button,.btn{background:#262b33;color:inherit;border:1px solid #333a45;border-radius:6px;padding:6px 12px;cursor:pointer}
+nav button.on,.btn.pri{background:#2f8f5b;border-color:#2f8f5b}.btn:hover{filter:brightness(1.15)}
+section{display:none;padding:14px}section.on{display:block}
+input,select{background:#1b1e24;color:inherit;border:1px solid #333a45;border-radius:6px;padding:6px 8px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.cols{display:flex;gap:16px}.cols>div{flex:1;min-width:0}
+.mod{display:flex;gap:10px;padding:8px;border-bottom:1px solid #262a31;align-items:center}.mod img{width:44px;height:44px;border-radius:8px;background:#222}
+.mod .t{flex:1;min-width:0}.mod .d{color:#9aa3af;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{padding:6px 14px;color:#9aa3af;min-height:28px}.err{color:#f87171}
+#board{display:grid;grid-template-columns:repeat(8,64px);grid-template-rows:repeat(8,64px);border:3px solid #2a2e36;width:max-content}
+.sq{display:flex;align-items:center;justify-content:center;font-size:46px;cursor:pointer;position:relative;user-select:none}
+.l{background:#ebecd0;color:#222}.d{background:#739552}.sel{outline:4px solid #f5c542;outline-offset:-4px}
+.hint::after{content:"";width:18px;height:18px;border-radius:50%;background:#0006;position:absolute}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}.k{color:#111}
+.list div{padding:6px;border-bottom:1px solid #262a31;cursor:pointer}.list div:hover{background:#20242b}
+</style></head><body>
+<nav><b>⛏ QD Client</b><button class="on" data-t="mods">Mods</button><button data-t="chess">Chess</button></nav>
+<div id="status"></div>
+<section id="mods" class="on">
+ <div class="row">Instance <select id="inst"></select><button class="btn" id="iPack">Import modpack…</button>
+  <button class="btn" id="iScan">Find launchers</button><button class="btn" id="iFolder">Add folder</button></div><div id="scan"></div>
+ <div class="row">MC version <input id="mc" size="8"> Loader
+  <select id="loader"><option>fabric</option><option>forge</option><option>neoforge</option><option>quilt</option></select>
+  Mods folder <input id="dir" size="42" readonly><button class="btn" id="pick">Change</button><button class="btn" id="openDir">Open</button></div>
+ <div class="row">Source <select id="src"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+  <input id="cfKey" size="34" placeholder="CurseForge API key" type="password" style="display:none">
+  <button class="btn" id="pack">⚡ Install performance pack</button></div>
+ <div class="row"><input id="q" size="40" placeholder="Search mods (e.g. sodium, lithium, jei)"><button class="btn pri" id="go">Search</button></div>
+ <div class="cols"><div><h3>Results</h3><div id="results"></div></div><div style="max-width:320px"><h3>Installed</h3><div id="installed"></div></div></div>
+</section>
+<section id="chess"><div class="cols"><div style="flex:0 0 540px"><div id="board"></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="prev">◀</button><button class="btn" id="next">▶</button>
+ <button class="btn" id="flip">Flip</button><button class="btn" id="newg">New game</button><span id="info"></span></div></div>
+ <div><div class="row"><input id="user" placeholder="chess.com username"><button class="btn pri" id="prof">Profile</button>
+ <button class="btn" id="games">Recent games</button><button class="btn" id="puz">Daily puzzle</button></div>
+ <div id="panel"></div><div id="glist" class="list"></div></div></div></section>
+<script src="renderer.js"></script></body></html>
